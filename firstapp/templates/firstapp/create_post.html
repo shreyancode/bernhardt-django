@@ -1,0 +1,5 @@
+<form method="post">
+    {% csrf_token %}
+    {{post.as_p}}
+    <button type="submit">Post</button>
+</form>

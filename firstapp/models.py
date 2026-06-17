@@ -12,6 +12,8 @@ class Posts(models.Model):
         ("S", 'Social')
     ]
 
+
+
     class Meta:
         verbose_name = 'Post'
         verbose_name_plural ='Posts'

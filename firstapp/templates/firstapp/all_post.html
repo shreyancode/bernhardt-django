@@ -1,0 +1,21 @@
+{% extends "firstapp/index.html" %}
+
+{%block content%}
+
+{%if posts%}
+{%for post in posts%}
+<div>
+    <h5>{{post.title}}</h5>
+    <p>{{post.author}}</p>
+    <p>{{post.content}}</p>
+    <span>{{post.category}}</span>
+    <span>{{post.created_at}}</span>
+</div>
+{%endfor%}
+
+{% else %}
+<p>no post available.</p>
+{% endif %}
+{%endblock content%}
+
+{% comment %} github username: ujjwalbasnyat {% endcomment %}

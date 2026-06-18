@@ -11,8 +11,9 @@ def first_view(request):
     return HttpResponse("Hello world!! this if first view")
 
 
-def profile_view(request, id):
-    return HttpResponse(f'This is profile view. {id}')
+def profile_view(request):
+    message ="my profile picture"
+    return render(request, "firstapp/profile.html", {"message" : message})
 
 
 def html_view(request):
@@ -32,3 +33,12 @@ def create_post(request):
         post = CreateBlogPostForm()
     
     return render(request, "firstapp/create_post.html", {"post": post})
+
+
+def get_post_view(request):
+
+    posts = Posts.objects.all()
+
+    return render(request, "firstapp/all_post.html", {"posts": posts})
+
+

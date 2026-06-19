@@ -7,22 +7,13 @@ from .forms import CreateBlogPostForm
 
 # Create your views here.
 
-def first_view(request):
-    return HttpResponse("Hello world!! this if first view")
 
-
-def profile_view(request):
-    message ="my profile picture"
-    return render(request, "firstapp/profile.html", {"message" : message})
-
-
-def html_view(request):
-    message = 'Welcome to template'
-    return render(request, 'firstapp/index.html', {"message": message})
+def index_view(request):
+    posts = Posts.objects.all()
+    return render(request, 'firstapp/index.html', {"posts": posts})
 
 def create_post(request):
     #CRUD
-
     if request.method=="POST":
         post = CreateBlogPostForm(request.POST)
         
@@ -36,9 +27,19 @@ def create_post(request):
 
 
 def get_post_view(request):
-
     posts = Posts.objects.all()
 
     return render(request, "firstapp/all_post.html", {"posts": posts})
 
 
+def profile_view(request):
+    message ="my profile picture"
+    return render(request, "firstapp/profile.html", {"message" : message})
+
+from django.shortcuts import get_object_or_404
+
+def post_detail_view(request, post_id):
+    post = get_object_or_404(Posts, id=post_id)
+
+    return render(request, "firstapp/post_detail.html", {"post": post})
+    

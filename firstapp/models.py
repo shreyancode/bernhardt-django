@@ -18,7 +18,7 @@ class Posts(models.Model):
         verbose_name = 'Post'
         verbose_name_plural ='Posts'
 
-    author = models.CharField(max_length=25, verbose_name='not_author')
+    author = models.CharField(max_length=25, verbose_name= "Author")
     category = models.CharField(max_length=20 ,choices=POST_CHOICES)
     title = models.CharField(max_length=200)
     image_url=models.URLField(null=True, blank=True)

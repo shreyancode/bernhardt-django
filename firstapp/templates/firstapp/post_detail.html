@@ -1,0 +1,17 @@
+{% extends "firstapp/index.html" %}
+{%if post%}
+{% block title %}{{post.title}}{% endblock title %}
+{%else%}
+<div>post detail</div>
+{% endif %}
+
+{% block content %}
+{%if post%}
+<div class="container">
+    <h5>{{post.title}}</h5>
+
+</div>
+{%else%}
+<div>post with id: {{post.id}} doesn't exist</div>
+{% endif %}
+{% endblock content %}

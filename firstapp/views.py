@@ -2,16 +2,19 @@ from django.shortcuts import render, redirect
 
 # import
 from django.http import HttpResponse
-from .models import Posts
-from .forms import CreateBlogPostForm
+from .models import Posts 
+from .forms import CreateBlogPostForm, SignupForm
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 
-
+@login_required
 def index_view(request):
     posts = Posts.objects.all()
-    return render(request, 'firstapp/index.html', {"posts": posts})
+    user = request.user
+    return render(request, 'firstapp/index.html', {"posts": posts, "user": user})
 
+@login_required
 def create_post(request):
     #CRUD
     if request.method=="POST":
@@ -42,4 +45,44 @@ def post_detail_view(request, post_id):
     post = get_object_or_404(Posts, id=post_id)
 
     return render(request, "firstapp/post_detail.html", {"post": post})
+
+from django.contrib.auth.models import User
+from .forms import SignupForm
+
+from django.contrib.auth import login, authenticate, logout
+
+def signup_view(request):
+    if request.method=="POST":
+        form = SignupForm(request.POST)
+
+        if form.is_valid():
+            user = User.objects.create_user(
+                username=form.cleaned_data['username'], 
+                password=form.cleaned_data['password'])
+            user.save()
+            login(request, user)
+            return redirect('html_view')
+    else:
+        form = SignupForm()
+        
+    return render(request, 'signup.html',
+                   {"form": form})
+
+def login_view(request):
+    if request.method=="POST":
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        user = authenticate(request, username=username, password=password)
+
+        if user:
+            login(request, user)
+            return redirect('html_view')
     
+    return render(request, 'login.html')
+
+
+def logout_view(request):
+    if request.method=="POST":
+        logout(request)
+        return redirect("login")

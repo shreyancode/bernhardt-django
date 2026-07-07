@@ -5,7 +5,7 @@ from django.http import HttpResponse
 from .models import Posts 
 from .forms import CreateBlogPostForm, SignupForm
 from django.contrib.auth.decorators import login_required
-
+from django.contrib import messages
 # Create your views here.
 
 @login_required
@@ -22,6 +22,7 @@ def create_post(request):
         
         if post.is_valid():
             post.save()
+            messages.success(request,"post created sucessfully")
             return redirect('html_view')
     else:
         post = CreateBlogPostForm()
@@ -61,6 +62,7 @@ def signup_view(request):
                 password=form.cleaned_data['password'])
             user.save()
             login(request, user)
+            messages.success(request,"account created sucessfully")
             return redirect('html_view')
     else:
         form = SignupForm()
@@ -77,10 +79,11 @@ def login_view(request):
 
         if user:
             login(request, user)
+            messages.success(request,"login sucessfully")
             return redirect('html_view')
         else:
-            message = 'incorrect username or password'
-            return render(request, 'login.html',{'message':message})
+            messages.error(request, 'incorrect username or password')
+            return render(request, 'login.html')
         
     return render(request, 'login.html')
 
@@ -90,4 +93,5 @@ def login_view(request):
 def logout_view(request):
     if request.method=="POST":
         logout(request)
+        messages.success(request,"logged out successfully")
         return redirect("login")

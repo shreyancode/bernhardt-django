@@ -41,18 +41,24 @@
       </ul>
       <div>
         <!-- logout button -->
+         {% if request.user.is_authenticated %}
+         
          <form method="post" action="{%url 'logout'%}">
-          {% csrf_token %}
-          <button type="submit">Logout</button>
-         </form>
+           {% csrf_token %}
+           <button type="submit">Logout</button>
+          </form>
+          <p>username: {{user}}</p>
 
       </div>
       <form class="d-flex" role="search">
         <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
         <button class="btn btn-outline-success" type="submit">Search</button>
       </form>
-      <p>username: {{user}}</p>
+      {% else %}
       <p><a href="{%url 'signup' %}">signup</a></p>
+      <p><a href="{%url 'login' %}">login</a></p>
+      {% endif %}
+
     </div>
   </div>
 </nav>

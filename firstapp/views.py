@@ -14,7 +14,7 @@ def index_view(request):
     user = request.user
     return render(request, 'firstapp/index.html', {"posts": posts, "user": user})
 
-@login_required
+@login_required(login_url='login')
 def create_post(request):
     #CRUD
     if request.method=="POST":

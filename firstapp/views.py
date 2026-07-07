@@ -34,10 +34,10 @@ def get_post_view(request):
 
     return render(request, "firstapp/all_post.html", {"posts": posts})
 
-
+@login_required
 def profile_view(request):
-    message ="my profile picture"
-    return render(request, "firstapp/profile.html", {"message" : message})
+    
+    return render(request, "firstapp/profile.html")
 
 from django.shortcuts import get_object_or_404
 

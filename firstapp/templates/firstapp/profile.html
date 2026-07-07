@@ -1,9 +1,13 @@
 {% extends "firstapp/index.html" %}
 
-{%block title%}
-    profile
-{%endblock title%}
+
 
 {%block content%}
-    <div>this is profile page</div>
+    {% if user.is_authenticated %}
+    
+  <p>Hello, {{ user.username }}!.</p>
+{% else %}
+  <p>Please log in.</p>
+{% endif %}
+
 {% endblock content%}

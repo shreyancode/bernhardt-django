@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from django.contrib.auth.views import PasswordChangeDoneView,PasswordChangeView
 urlpatterns = [
     path('', views.index_view, name='html_view'),
     # path('home/', views.first_view, name='first_view'),
@@ -10,5 +11,7 @@ urlpatterns = [
     path('signup/', views.signup_view,  name="signup"),
     path('login/', views.login_view,  name="login"),
     path('logout/', views.logout_view,  name="logout"),
+    path( "password_change/",PasswordChangeView.as_view(template_name="firstapp/password_change.html"),name="password_change"),
+    path( "password_change_done/",PasswordChangeDoneView.as_view(template_name="firstapp/password_change_done.html"),name="password_change_done"),
 
 ]

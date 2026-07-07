@@ -78,8 +78,13 @@ def login_view(request):
         if user:
             login(request, user)
             return redirect('html_view')
-    
+        else:
+            message = 'incorrect username or password'
+            return render(request, 'login.html',{'message':message})
+        
     return render(request, 'login.html')
+
+   
 
 
 def logout_view(request):

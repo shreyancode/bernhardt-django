@@ -1,5 +1,11 @@
+
+       {% for error in field.errors %}
+            <p>{{ error }}</p>
+        {% endfor %}
+   
 <form method="post">
     {% csrf_token %}
     {{form.as_p}}
     <button type="submit">Sign Up</button>
+   <a href={% url "login" %}>Login?</a>
 </form>

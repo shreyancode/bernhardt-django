@@ -1,6 +1,11 @@
+
+{% if message %}
+<p>{{message}}</p>
+{% endif %}
 <form method="post">
     {% csrf_token %}
     <input type="text" placeholder="Username" name="username">
-    <input type="password" placeholder="Username" name="password">
+    <input type="password" placeholder="password" name="password">
     <button type="submit"> Login </button>
+    <p><a href={%url 'signup'%}>Sign in?</a></p>
 </form>

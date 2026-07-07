@@ -43,7 +43,7 @@ from django.contrib.auth.models import User
 
 class SignupForm(forms.ModelForm):
     username = forms.CharField(widget=forms.TextInput, required=True)
-    password = forms.CharField(widget=forms.PasswordInput, required=True)
+    password = forms.CharField(widget=forms.PasswordInput, required=True,min_length=8,help_text='password must be 8 characters long')
     confirm_password = forms.CharField(widget=forms.PasswordInput, required=True)
 
     class Meta:
@@ -57,5 +57,13 @@ class SignupForm(forms.ModelForm):
 
         if password and confirm_password and password !=confirm_password:
             raise forms.ValidationError("Password didn't match.")
+        
 
         return cleaned_data
+    
+    def clean_username(self):
+        username = self.cleaned_data['username']
+        if User.objects.filter(username=username).exists():
+            raise forms.ValidationError("this username already exists")
+        
+       

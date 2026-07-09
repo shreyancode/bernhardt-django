@@ -18,16 +18,18 @@ def index_view(request):
 def create_post(request):
     #CRUD
     if request.method=="POST":
-        post = CreateBlogPostForm(request.POST)
+        form = CreateBlogPostForm(request.POST)
         
-        if post.is_valid():
+        if form.is_valid():
+            post = form.save(commit=False)
+            post.owner = request.user.username
             post.save()
-            messages.success(request,"post created sucessfully")
+            messages.success(request, "post created sucessfully")
             return redirect('html_view')
     else:
-        post = CreateBlogPostForm()
+        form = CreateBlogPostForm()
     
-    return render(request, "firstapp/create_post.html", {"post": post})
+    return render(request, "firstapp/create_post.html", {"post": form})
 
 
 def get_post_view(request):
@@ -95,3 +97,35 @@ def logout_view(request):
         logout(request)
         messages.success(request,"logged out successfully")
         return redirect("login")
+from .models import Posts
+    
+def delete_post(request,post_id):
+        post = get_object_or_404(Posts,id=post_id)
+
+        if post:
+            post.delete()
+            return redirect('html_view')
+    
+
+def update_post(request,post_id):
+    post = get_object_or_404(Posts,id=post_id)
+    if request.method=="POST":
+        post = CreateBlogPostForm(request.POST,instance=post)
+        
+        if post.is_valid():
+            post.save()
+            messages.success(request,"post updated sucessfully")
+            return redirect('html_view')
+    else:
+        post = CreateBlogPostForm(instance=post)
+    
+    return render(request, "firstapp/update_post.html", {"post": post})
+    
+ 
+@login_required
+def my_posts(request):
+    post = Posts.objects.filter(owner=request.user)
+    
+
+    return render(request,'firstapp/my_posts.html',{"posts":post})    
+    

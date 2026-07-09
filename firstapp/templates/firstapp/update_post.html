@@ -1,0 +1,17 @@
+{%extends "firstapp/index.html"%}
+{% if messages %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+{% endif %}
+{%block title%}
+    Update Post
+{%endblock title%}
+{%block content%}
+<form method="post">
+    {% csrf_token %}
+    {{post.as_p}}
+    <button type="submit">Update</button>
+</form>
+{%endblock content%}
+

@@ -19,6 +19,7 @@ class Posts(models.Model):
         verbose_name_plural ='Posts'
 
     author = models.CharField(max_length=25, verbose_name= "Author")
+    owner = models.CharField(max_length=25)
     category = models.CharField(max_length=20 ,choices=POST_CHOICES)
     title = models.CharField(max_length=200)
     image_url=models.URLField(null=True, blank=True)
@@ -35,6 +36,3 @@ class Posts(models.Model):
     def create_slug(self):
         slug = self.title.replace(" ", "-").lower()
         return slug
-
-    
-
